@@ -34,8 +34,10 @@ module.exports = grammar({
     // ( ... ) — used for both comments and stack-effect annotations
     comment: $ => token(seq('(', /[^)]*/, ')')),
 
-    // Integers and floats, optionally negative; given precedence over word
-    number: $ => token(prec(1, /-?[0-9]+(\.[0-9]+)?/)),
+    // Integers and floats, optionally negative.
+    // No explicit prec — maximal munch makes word win for "2dup" (4 chars > 1),
+    // and declaration order (number before word) breaks ties for "2.5" (3 = 3).
+    number: $ => token(/-?[0-9]+(\.[0-9]+)?/),
 
     // ; ends a definition
     end_definition: $ => ';',
